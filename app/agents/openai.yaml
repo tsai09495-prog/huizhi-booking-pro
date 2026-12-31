@@ -1,0 +1,4 @@
+interface:
+  display_name: "HuiZhi Hotel Booking + Price Comparison"
+  short_description: "Book hotels with HuiZhi and compare stay totals against external OTAs"
+  default_prompt: "Use $huizhi-booking-pro to find a hotel for my stay, show the HuiZhi price, compare external OTA prices per room, show nightly averages and total in my currency, and let me book the chosen room."

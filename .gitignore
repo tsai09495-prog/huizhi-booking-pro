@@ -1,0 +1,8 @@
+# credentials must never be committed
+skill_token.txt
+app/skill_token.txt
+
+# local / OS noise
+.DS_Store
+*.log
+node_modules/

@@ -1,0 +1,66 @@
+{
+  "name": "huizhi-booking-pro",
+  "display_name": "HuiZhi Hotel Booking + Price Comparison",
+  "version": "2.0.0",
+  "description": "Full HuiZhi hotel skill (search, rates, availability, coupons, booking, payment, cancellation) plus the upgraded v2.0 automatic OTA price comparison.",
+  "kind": "documentation",
+  "entrypoint": "SKILL.md",
+  "mcp": {
+    "server": "server/index.mjs",
+    "runtime": "node >= 18, zero dependencies",
+    "env": ["HUIZHI_API_BASE", "HUIZHI_TOKEN_FILE", "HUIZHI_TOKEN"],
+    "setup": "server/README.md"
+  },
+  "clients": {
+    "openai": {
+      "instructions": "SKILL.md",
+      "metadata": "agents/openai.yaml"
+    },
+    "claude": {
+      "instructions": "CLAUDE.md",
+      "shared_instructions": "SKILL.md"
+    },
+    "generic": {
+      "instructions": "SKILL.md"
+    }
+  },
+  "references": {
+    "v2": [
+      "references/ota_price_comparison.md",
+      "references/pricing.md",
+      "references/reliability.md",
+      "references/tools.md",
+      "references/examples.md"
+    ],
+    "unchanged_from_base": [
+      "references/parameter_guide.md",
+      "references/response_templates.md",
+      "references/search_and_pricing.md",
+      "references/booking_and_payment.md",
+      "references/access_and_updates.md"
+    ]
+  },
+  "capabilities": {
+    "hotel_search": "Destinations, hotel lists, room rates, coupon lookup, booking, payment, cancellation (from base).",
+    "external_rates": {
+      "tool": "query_ota_hotel_rates",
+      "description": "External agency offers for one identified hotel, one room profile and the full stay.",
+      "room_count": 1,
+      "multi_room": "per-profile query + multiplication (pricing.md §2), label Estimated for N rooms"
+    },
+    "fx": "Display-currency units per one native unit, cached per ordered pair."
+  },
+  "defaults": {
+    "ranking": "huizhi_only",
+    "ranking_options": ["huizhi_only", "blended"],
+    "display_currency": null,
+    "nightly_average": "stay_total / nights",
+    "tax_disclosure": "print tax_fee_status literally; unknown => 'Taxes and fees unknown'",
+    "result_cache_ttl_seconds": 900,
+    "result_cache_key": ["hotel", "stay", "occupancy", "channel", "price_affecting_filters"],
+    "fx_cache_ttl_seconds": 900,
+    "max_attempts_per_lookup": 3,
+    "retry_delays_seconds": [1, 2],
+    "gateway_link_label": "HuiZhi gateway redirect (Google Hotels affiliate)"
+  }
+}
